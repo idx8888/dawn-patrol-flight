@@ -1,0 +1,41 @@
+/* Dawn Patrol — page shell. The game itself is drawn on the canvas. */
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: #141a2e;
+  overflow: hidden;
+  font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+}
+
+#stage {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(120% 90% at 50% 110%, #3a2b4a 0%, #141a2e 62%);
+}
+
+#sky {
+  width: min(100vw, calc(100vh * 16 / 9));
+  height: min(100vh, calc(100vw * 9 / 16));
+  display: block;
+  border-radius: 6px;
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.55);
+  cursor: crosshair;
+  touch-action: none;
+}
+
+#fallback {
+  display: none;
+  color: #f2e3c6;
+  max-width: 34rem;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.no-canvas #sky { display: none; }
+.no-canvas #fallback { display: block; }
